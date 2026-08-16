@@ -140,6 +140,11 @@ form button:active{
 }
 
 @media (max-width: 500px) {
+    body {
+        align-items: flex-start;
+        padding: 1rem 0;
+    }
+    
     .container {
         width: calc(100% - 2rem);
         padding: 1.5rem;
