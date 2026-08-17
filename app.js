@@ -44,23 +44,25 @@ const updateMsg = async ()=>{
     let responce= await fetch(URL);
     let data= await responce.json();
     let rate= data["rate"];
-    msg.innerText= `${amtval} ${fromCurr.value} = ${amtval*rate} ${toCurr.value}`;
+    msg.innerText= `${amtval} ${fromCurr.value} = ${(amtval*rate).toFixed(2)} ${toCurr.value}`;
 
-    exchange_rate.innerText= `1 ${fromCurr.value} = ${rate} ${toCurr.value}`;
+    exchange_rate.innerText= `1 ${fromCurr.value} = ${(rate).toFixed(2)} ${toCurr.value}`;
 }
-btn.addEventListener("click", (evt)=>{
+
+btn.addEventListener("click", async (evt)=>{
     evt.preventDefault();
-    updateMsg();
+    await updateMsg();
     exchange_rate.classList.add("show");
     exchange_msg.style.display= "block";
     msg.style.display= "block";
 })
-exchange.addEventListener("click", ()=>{
+
+exchange.addEventListener("click", async ()=>{
     let temp= fromCurr.value;
     fromCurr.value= toCurr.value;
     toCurr.value= temp;
     updateFlag(fromCurr);
     updateFlag(toCurr);
-    updateMsg();
+    await updateMsg();
     exchange.classList.toggle("rotate");
 })
