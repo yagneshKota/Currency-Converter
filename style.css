@@ -9,17 +9,15 @@ body{
     justify-content: center;
     align-items: center;
     min-height: 100dvh;
-    /* padding-top: 5rem; */
     background: linear-gradient(135deg, #f6d365, #fda085);
 }
 
 .container{
     background-color: white;
     padding: 2rem;
-    /* margin-top: 2rem; */
     border-radius: 1rem;
     width: 100%;
-    max-width: 400px;
+    max-width: 350px;
     box-sizing: border-box;
     box-shadow: 0 10px 30px rgba(0,0,0,0.12);
 }
@@ -150,7 +148,7 @@ form button:active{
     }
 
     .container {
-        width: 100%;
+        width: 90%;
         max-width: 400px;
         padding: 1.5rem;
     }
@@ -171,4 +169,4 @@ form button:active{
     .dropdown i {
         font-size: 1.2rem;
     }
-}}
+}
